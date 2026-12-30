@@ -1,6 +1,6 @@
 backend:
   name: turbo-github
-  turbo_site_id: ed042e1d-e527-4f6f-9daf-5702d1281bf
+  turbo_site_id: ed042e1d-e527-4f6f-9daf-5702d128e1bf
 
 media_folder: "assets/images/articles"
 public_folder: "/assets/images/articles"
