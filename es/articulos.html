@@ -196,7 +196,7 @@
               <h3>${article.title}</h3>
               <p class="article-date">${new Date(article.date).toLocaleDateString('es-MX', {year: 'numeric', month: 'long', day: 'numeric'})}</p>
               <p class="article-description">${article.description}</p>
-              <a href="#" class="article-link">Leer artículo →</a>
+              <a href="articulo.html?slug=${article.slug}" class="article-link">Leer artículo →</a>
             </div>
           `).join('');
       } catch (error) {
