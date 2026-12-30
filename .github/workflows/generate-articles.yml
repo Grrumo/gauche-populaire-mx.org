@@ -34,5 +34,7 @@ jobs:
             echo "Pas de changements"
           else
             git commit -m "Regénérer articles.json [skip ci]"
-            git push
+            git push origin main
           fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
