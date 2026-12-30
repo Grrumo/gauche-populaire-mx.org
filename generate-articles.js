@@ -32,7 +32,8 @@ function getArticles() {
       image: data.image || '',
       language: data.language || 'fr',
       tags: data.tags || [],
-      excerpt: body.substring(0, 200).trim() + '...'
+      excerpt: body.substring(0, 200).trim() + '...',
+      body: body.trim()
     };
   }).sort((a, b) => new Date(b.date) - new Date(a.date));
 }

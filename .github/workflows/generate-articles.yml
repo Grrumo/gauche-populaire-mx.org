@@ -1,0 +1,38 @@
+name: Regénérer articles.json
+
+on:
+  push:
+    paths:
+      - 'articles/*.md'
+    branches:
+      - main
+
+jobs:
+  generate-articles:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Installer dépendances
+        run: npm install gray-matter
+
+      - name: Générer articles.json
+        run: node generate-articles.js
+
+      - name: Commit et push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add articles.json
+          if git diff --cached --quiet; then
+            echo "Pas de changements"
+          else
+            git commit -m "Regénérer articles.json [skip ci]"
+            git push
+          fi
