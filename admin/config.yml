@@ -2,8 +2,7 @@ backend:
   name: github
   repo: Grrumo/gauche-populaire-mx.org
   branch: main
-  base_url: https://api.github.com
-  auth_endpoint: auth
+  auth_type: implicit
 
 media_folder: "assets/images/articles"
 public_folder: "/assets/images/articles"

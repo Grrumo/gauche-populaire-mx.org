@@ -2,13 +2,33 @@
 
 ## 🚀 Démarrage rapide
 
-### 1. Authentification GitHub (une seule fois)
+### 1. Authentification GitHub (configuration préalable)
 
+**⚠️ Étape requise AVANT d'utiliser l'admin** :
+
+Vous avez deux options :
+
+#### Option A : Decap Turbo (recommandé, gratuit)
+1. Allez sur https://app.decapcms.org/
+2. Connectez-vous avec votre compte GitHub
+3. Autorisez Decap à accéder à votre repo
+4. C'est tout ! Accédez maintenant à `/admin/`
+
+#### Option B : OAuth App GitHub (avancé)
+1. Allez sur https://github.com/settings/developers
+2. Créez une nouvelle OAuth App :
+   - **Application name** : `Gauche Populaire - Admin`
+   - **Homepage URL** : `https://populaire.gauche-mx.org`
+   - **Authorization callback URL** : `https://app.decapcms.org/oauth/callback`
+3. Copiez le **Client ID** et **Client Secret**
+4. Contactez Decap CMS pour configuration serveur (ou utilisez Decap Turbo)
+
+#### Après configuration
 Accédez à: **`https://populaire.gauche-mx.org/admin/`**
 
 Vous serez redirigé vers GitHub pour authentifier. Acceptez l'accès.
 
-> **⚠️ Important**: Vous devez être propriétaire ou collaborateur du repository GitHub pour accéder à l'interface d'administration.
+> **✅ Vous devez être propriétaire ou collaborateur du repository GitHub**
 
 ### 2. Interface d'administration
 
