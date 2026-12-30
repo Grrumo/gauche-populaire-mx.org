@@ -1,8 +1,6 @@
 backend:
-  name: github
-  repo: Grrumo/gauche-populaire-mx.org
-  branch: main
-  auth_type: implicit
+  name: turbo-github
+  turbo_site_id: ed042e1d-e527-4f6f-9daf-5702d1281bf
 
 media_folder: "assets/images/articles"
 public_folder: "/assets/images/articles"
