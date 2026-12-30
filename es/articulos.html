@@ -188,7 +188,6 @@
         }
 
         container.innerHTML = articles
-          .filter(article => article.language === 'es')
           .sort((a, b) => new Date(b.date) - new Date(a.date))
           .map(article => `
             <div class="article-card">

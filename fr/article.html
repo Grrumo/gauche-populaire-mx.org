@@ -156,6 +156,7 @@
 
   <footer>© 2026 <a href="https://www.behance.net/alexcarolus" target="_blank" rel="noopener noreferrer">Alex Carolus</a>. Tous les droits réservés.</footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
     async function loadArticle() {
       const params = new URLSearchParams(window.location.search);
@@ -188,7 +189,7 @@
             <p>Par <strong>${article.author}</strong> • ${new Date(article.date).toLocaleDateString('fr-FR', {year: 'numeric', month: 'long', day: 'numeric'})}</p>
           </div>
           ${article.image ? `<img src="${article.image}" alt="${article.title}">` : ''}
-          <div>${marked(article.body || '')}</div>
+          <div>${marked.parse(article.body || '')}</div>
         `;
 
         document.getElementById('article-container').innerHTML = content;
@@ -198,8 +199,8 @@
       }
     }
 
-    loadArticle();
+    // Charger l'article quand la page est prête
+    document.addEventListener('DOMContentLoaded', loadArticle);
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </body>
 </html>
