@@ -1,5 +1,16 @@
 [
   {
+    "slug": "2026-12-30-test",
+    "title": "Test",
+    "description": "Article test",
+    "date": "2026-12-30T10:36:00",
+    "author": "Équipe Gauche Populaire",
+    "image": "/assets/images/articles/conférence-remy-louis.jpeg",
+    "language": "fr",
+    "tags": [],
+    "excerpt": "COntenue test,COntenue testCOntenue testCOntenue testCOntenue testCOntenue testCOntenue testCOntenue test..."
+  },
+  {
     "slug": "2026-12-30-bienvenue",
     "title": "Bienvenue sur notre blog",
     "description": "Découvrez nos derniers articles et actualités sur la nouvelle gauche en Mexique",
