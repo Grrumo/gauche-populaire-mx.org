@@ -2,39 +2,47 @@ name: Regénérer articles.json
 
 on:
   push:
-    paths:
-      - 'articles/*.md'
     branches:
       - main
+    paths:
+      - 'articles/**/*.md'
+      - 'package.json'
 
 jobs:
-  generate-articles:
+  generate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Installer Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
           node-version: '18'
 
       - name: Installer dépendances
-        run: npm install gray-matter
+        run: npm install
 
       - name: Générer articles.json
         run: node generate-articles.js
 
-      - name: Commit et push
+      - name: Vérifier les changements
+        id: changes
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add articles.json
-          if git diff --cached --quiet; then
-            echo "Pas de changements"
+          if git diff --quiet articles.json; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
           else
-            git commit -m "Regénérer articles.json [skip ci]"
-            git push origin main
+            echo "has_changes=true" >> $GITHUB_OUTPUT
           fi
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commiter et pusher
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git config --local user.email "github-actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add articles.json
+          git commit -m "chore: mettre à jour articles.json"
+          git push

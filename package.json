@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "gray-matter": "^4.0.3"
+  },
+  "scripts": {
+    "generate-articles": "node generate-articles.js"
+  }
+}
